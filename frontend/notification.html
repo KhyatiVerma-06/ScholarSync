@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScholarSync | Notifications</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/notification.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <button class="back-btn" onclick="window.location.href='dashboard.html'">
+
+                <i class="fas fa-arrow-left"></i>
+
+                Dashboard
+
+            </button>
+
+            <h1>
+
+                <i class="fas fa-bell"></i>
+
+                Notifications
+
+            </h1>
+
+            <button class="mark-btn">
+
+                <i class="fas fa-check-double"></i>
+
+                Mark All Read
+
+            </button>
+
+        </header>
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+            <i class="fas fa-search"></i>
+
+            <input type="text" id="search" placeholder="Search Notifications...">
+
+        </div>
+
+        <!-- Filters -->
+
+        <div class="filters">
+
+            <button class="active" data-filter="all">
+
+                All
+
+            </button>
+
+            <button data-filter="unread">
+
+                Unread
+
+            </button>
+
+            <button data-filter="student">
+
+                Students
+
+            </button>
+
+            <button data-filter="course">
+
+                Courses
+
+            </button>
+
+            <button data-filter="branch">
+
+                Branches
+
+            </button>
+
+            <button data-filter="security">
+
+                Security
+
+            </button>
+
+        </div>
+
+        <!-- Notification List -->
+
+        <div id="notificationList">
+
+            <!-- Notification -->
+
+            <div class="notification unread" data-type="student">
+
+                <div class="icon green">
+
+                    <i class="fas fa-user-graduate"></i>
+
+                </div>
+
+                <div class="content">
+
+                    <h3>
+
+                        Student Added
+
+                    </h3>
+
+                    <p>
+
+                        Rahul Kumar has been added successfully.
+
+                    </p>
+
+                    <span>
+
+                        2 minutes ago
+
+                    </span>
+
+                </div>
+
+                <div class="actions">
+
+                    <button class="read">
+
+                        <i class="fas fa-check"></i>
+
+                    </button>
+
+                    <button class="delete">
+
+                        <i class="fas fa-trash"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Notification -->
+
+            <div class="notification unread" data-type="course">
+
+                <div class="icon blue">
+
+                    <i class="fas fa-book"></i>
+
+                </div>
+
+                <div class="content">
+
+                    <h3>
+
+                        Course Updated
+
+                    </h3>
+
+                    <p>
+
+                        BCA duration updated successfully.
+
+                    </p>
+
+                    <span>
+
+                        10 minutes ago
+
+                    </span>
+
+                </div>
+
+                <div class="actions">
+
+                    <button class="read">
+
+                        <i class="fas fa-check"></i>
+
+                    </button>
+
+                    <button class="delete">
+
+                        <i class="fas fa-trash"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Notification -->
+
+            <div class="notification" data-type="branch">
+
+                <div class="icon yellow">
+
+                    <i class="fas fa-code-branch"></i>
+
+                </div>
+
+                <div class="content">
+
+                    <h3>
+
+                        Branch Created
+
+                    </h3>
+
+                    <p>
+
+                        Computer Science Branch Created.
+
+                    </p>
+
+                    <span>
+
+                        Yesterday
+
+                    </span>
+
+                </div>
+
+                <div class="actions">
+
+                    <button class="delete">
+
+                        <i class="fas fa-trash"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Notification -->
+
+            <div class="notification unread" data-type="security">
+
+                <div class="icon red">
+
+                    <i class="fas fa-lock"></i>
+
+                </div>
+
+                <div class="content">
+
+                    <h3>
+
+                        Password Changed
+
+                    </h3>
+
+                    <p>
+
+                        Password updated successfully.
+
+                    </p>
+
+                    <span>
+
+                        2 days ago
+
+                    </span>
+
+                </div>
+
+                <div class="actions">
+
+                    <button class="read">
+
+                        <i class="fas fa-check"></i>
+
+                    </button>
+
+                    <button class="delete">
+
+                        <i class="fas fa-trash"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="empty">
+
+            <i class="fas fa-bell-slash"></i>
+
+            <h2>No Notifications</h2>
+
+            <p>You're all caught up.</p>
+
+        </div>
+
+    </div>
+
+    <script src="js/notification.js"></script>
+
+</body>
+
+</html>

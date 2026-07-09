@@ -1,0 +1,704 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScholarSync</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background"></div>
+
+    <div class="content">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div>
+
+                <ul>
+
+                    <li class="active" onclick="showDashboard()">
+
+                        <i class="fas fa-house"></i>
+
+                        <span>Dashboard</span>
+
+                    </li>
+
+                    <li onclick="showCourses()">
+
+                        <i class="fas fa-book-open"></i>
+
+                        <span>Courses</span>
+
+                    </li>
+
+                    <li onclick="showBranches()">
+
+                        <i class="fas fa-code-branch"></i>
+
+                        <span>Branches</span>
+
+                    </li>
+
+                    <li onclick="showStudents()">
+
+                        <i class="fas fa-user-graduate"></i>
+
+                        <span>Students</span>
+
+                    </li>
+                    <li onclick="showAnalytics()">
+
+                        <i class="fas fa-chart-column"></i>
+
+                        <span>Analytics</span>
+
+                    </li>
+
+                    <li onclick="toggleSettingsPopup()">
+
+                        <i class="fas fa-gear"></i>
+
+                        <span>Settings</span>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <button class="btn logout-btn" onclick="logout()">
+
+                <i class="fas fa-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </button>
+
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <button class="hamburger" id="hamburger">
+                    ☰
+                </button>
+
+                <div class="search-box">
+
+                    <input type="text" id="searchInput" placeholder="Search students, courses, branches...">
+
+                    <button id="searchBtn">
+
+                        <i class="fas fa-search"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="top-right">
+
+                    <button class="notification" onclick="window.location.href='notification.html'">
+
+                        <i class="fas fa-bell"></i>
+
+                        <span>3</span>
+
+                    </button>
+
+                    <button id="themeToggle" class="notification">
+
+                        <i class="fas fa-moon"></i>
+
+                    </button>
+
+                    <div class="profile">
+
+                        <img src="https://static.vecteezy.com/system/resources/thumbnails/007/033/146/small/profile-icon-login-head-icon-vector.jpg"
+                            alt="">
+
+                        <div>
+                            <h4 id="profileName">Admin</h4>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Hero -->
+            <div id="dashboardContent">
+
+                <section class="hero">
+
+                    <div class="hero-left">
+
+                        <h1>
+
+                            Welcome Back
+
+                        </h1>
+
+                        <p>
+
+                            Manage students, courses, branches,
+                            attendance and analytics from one
+                            beautiful dashboard.
+
+                        </p>
+
+                        <div class="hero-buttons">
+
+                            <button class="btn" onclick="openModal()">
+
+                                <i class="fas fa-user-plus"></i>
+
+                                Add Student
+
+                            </button>
+
+                            <button class="primary-btn" onclick="openCourseModal()">
+
+                                <i class="fas fa-book-medical"></i>
+
+                                Add Course
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="hero-right">
+
+                        <img src="images/logo.png" class="hero-logo" alt="ScholarSync">
+
+                    </div>
+
+                </section>
+
+
+                <!-- Statistics -->
+                <section class="stats">
+
+                    <div class="stat-card">
+
+                        <div>
+
+                            <p>Total Students</p>
+
+                            <h1 id="studentCount">0</h1>
+
+                        </div>
+
+                        <div class="icon blue">
+
+                            <i class="fas fa-user-graduate"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div>
+
+                            <p>Total Courses</p>
+
+                            <h1 id="courseCount">0</h1>
+
+                        </div>
+
+                        <div class="icon purple">
+
+                            <i class="fas fa-book"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div>
+
+                            <p>Total Branches</p>
+
+                            <h1 id="branchCount">0</h1>
+
+                        </div>
+
+                        <div class="icon orange">
+
+                            <i class="fas fa-code-branch"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <div>
+
+                            <p>Attendance</p>
+
+                            <h1>95%</h1>
+
+                        </div>
+
+                        <div class="icon green">
+
+                            <i class="fas fa-chart-line"></i>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <div id="toastContainer"></div>
+
+                <div id="loading" class="loading">
+
+                    <div class="spinner"></div>
+
+                </div>
+
+                <!-- ==========================================
+        QUICK ACTIONS
+========================================== -->
+
+                <section class="quick-actions">
+
+                    <div class="quick-card">
+
+                        <div class="quick-icon blue">
+
+                            <i class="fas fa-user-plus"></i>
+
+                        </div>
+
+                        <h3>Add Student</h3>
+
+                        <p>
+                            Register a new student into the system.
+                        </p>
+
+                        <button type="button" class="btn" onclick="openModal()">
+
+                            Add Student
+
+                        </button>
+
+                    </div>
+
+                    <div class="quick-card">
+
+                        <div class="quick-icon purple">
+
+                            <i class="fas fa-book-medical"></i>
+
+                        </div>
+
+                        <h3>Add Course</h3>
+
+                        <p>
+
+                            Create new courses with duration and details.
+
+                        </p>
+
+                        <button type="button" class="btn" onclick="openCourseModal()">
+
+                            Add Course
+
+                        </button>
+
+                    </div>
+
+                    <div class="quick-card">
+
+                        <div class="quick-icon orange">
+
+                            <i class="fas fa-code-branch"></i>
+
+                        </div>
+
+                        <h3>Add Branch</h3>
+
+                        <p>
+
+                            Organize departments and academic branches.
+
+                        </p>
+
+                        <button type="button" class="btn" onclick="openBranchModal()">
+
+                            Add Branch
+
+                        </button>
+
+                    </div>
+
+                    <div class="quick-card">
+
+                        <div class="quick-icon green">
+
+                            <i class="fas fa-chart-pie"></i>
+
+                        </div>
+
+                        <h3>Reports</h3>
+
+                        <p>
+
+                            Generate student and course reports.
+
+                        </p>
+
+                        <button type="button" class="btn" onclick="showReports()">
+
+                            Generate
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- Modals -->
+
+                <div id="modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>Add Student</h2>
+                            <button class="close-btn" onclick="closeModal()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="modal-field">
+                                <label for="name">Name</label>
+                                <input id="name" type="text" placeholder="Student name" />
+                            </div>
+                            <div class="modal-field">
+                                <label for="email">Email</label>
+                                <input id="email" type="email" placeholder="Student email" />
+                            </div>
+                            <div class="modal-field">
+                                <label for="phone">Phone</label>
+                                <input id="phone" type="tel" placeholder="Phone number" />
+                            </div>
+                            <div class="modal-field">
+                                <label for="address">Address</label>
+                                <textarea id="address" placeholder="Address"></textarea>
+                            </div>
+                            <div class="modal-field">
+                                <label for="studentBranch">Branch</label>
+                                <select id="studentBranch"></select>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <button class="btn close-btn" type="button" onclick="closeModal()">Cancel</button>
+                            <button class="btn save" type="button" onclick="submitStudent()"><i class="fas fa-save"></i>
+                                Save Student</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="courseModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>Add Course</h2>
+                            <button class="close-btn" onclick="closeCourseModal()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="modal-field">
+                                <label for="courseName">Course Name</label>
+                                <input id="courseName" type="text" placeholder="Course name" />
+                            </div>
+                            <div class="modal-field">
+                                <label for="courseCode">Course Code</label>
+                                <input id="courseCode" type="text" placeholder="Course code" />
+                            </div>
+                            <div class="modal-field">
+                                <label for="duration">Duration</label>
+                                <input id="duration" type="text" placeholder="Duration (e.g. 4 years)" />
+                            </div>
+                            <div class="modal-field">
+                                <label for="courseDescription">Description</label>
+                                <textarea id="courseDescription" placeholder="Course description"></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <button class="btn close-btn" type="button" onclick="closeCourseModal()">Cancel</button>
+                            <button class="btn save" type="button" onclick="saveCourse()"><i class="fas fa-save"></i>
+                                Save
+                                Course</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="branchModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>Add Branch</h2>
+                            <button class="close-btn" onclick="closeBranchModal()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="modal-field">
+                                <label for="branchName">Branch Name</label>
+                                <input id="branchName" type="text" placeholder="Branch name" />
+                            </div>
+                            <div class="modal-field">
+                                <label for="branchCourse">Course</label>
+                                <select id="branchCourse"></select>
+                            </div>
+                            <div class="modal-field">
+                                <label for="branchDescription">Description</label>
+                                <textarea id="branchDescription" placeholder="Branch description"></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <button class="btn close-btn" type="button" onclick="closeBranchModal()">Cancel</button>
+                            <button class="btn save" type="button" onclick="saveBranch()"><i class="fas fa-save"></i>
+                                Save
+                                Branch</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+        DASHBOARD GRID
+========================================== -->
+
+                <section class="dashboard-grid">
+
+                    <!-- Left Side -->
+
+                    <div class="left-panel">
+
+                        <div class="dashboard-card">
+
+                            <div class="card-header">
+
+                                <h2>
+
+                                    Recent Students
+
+                                </h2>
+
+                                <a href="#">
+
+                                    View All
+
+                                </a>
+
+                            </div>
+
+                            <table class="student-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Name</th>
+
+                                        <th>Course</th>
+
+                                        <th>Status</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="recentStudents">
+
+                                    <tr>
+
+                                        <td colspan="3">
+
+                                            No Students Found
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div class="dashboard-card">
+
+                            <div class="card-header">
+
+                                <h2>
+
+                                    Recent Activity
+
+                                </h2>
+
+                            </div>
+
+                            <div class="activity-list" id="activityList">
+
+                                <div class="activity-item">
+
+                                    <div class="activity-icon blue">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                    </div>
+
+                                    <div>
+                                        <h4>Loading...</h4>
+                                        <p>Please wait</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ==========================================
+        MAIN CONTENT
+========================================== -->
+
+                <section class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <h2 id="title">
+
+                            Course Management
+
+                        </h2>
+
+                    </div>
+
+                    <div id="container">
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <div id="analyticsContent" style="display:none;"></div>
+            <div id="coursesContent" style="display:none;"></div>
+            <div id="branchesContent" style="display:none;"></div>
+            <div id="studentsContent" style="display:none;"></div>
+            <div id="reportContent" style="display:none;"></div>
+
+            <div id="searchOverlay" class="search-overlay">
+
+                <div class="search-card">
+
+                    <div class="search-header">
+
+                        <h2>Search Results</h2>
+
+                        <button onclick="closeSearchOverlay()">
+
+                            <i class="fas fa-times"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div id="searchResults"></div>
+
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Settings Popup -->
+    <div id="settingsPopup" class="settings-popup">
+
+        <div class="settings-header">
+            <h2>Settings</h2>
+        </div>
+
+        <div class="settings-item" onclick="toggleDarkMode()">
+            <i class="fas fa-moon"></i>
+            <span>Switch Appearance</span>
+        </div>
+
+        <div class="settings-item" onclick="window.location.href='profile.html'">
+
+            <i class="fas fa-user"></i>
+
+            <span>Edit Profile</span>
+
+        </div>
+
+        <div class="settings-item" onclick="window.location.href='notification.html'">
+
+            <i class="fas fa-bell"></i>
+
+            <span>Notifications</span>
+
+        </div>
+
+
+        <div class="settings-item" onclick="window.location.href='about.html'">
+            <i class="fas fa-circle-info"></i>
+            <span>About</span>
+        </div>
+
+        <hr>
+
+        <div class="settings-item logout" onclick="logout()">
+            <i class="fas fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </div>
+
+    </div>
+
+    <!--FOOTER-->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 ScholarSync | All rights reserved.
+        </p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/dashboard.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</body>
+
+</html>
