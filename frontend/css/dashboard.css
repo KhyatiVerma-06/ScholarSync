@@ -830,11 +830,15 @@ button {
 }
 
 .footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     text-align: center;
     padding: 15px 0;
     color: #6b7280;
     font-size: 0.92rem;
-    margin-top: 0px;
+    margin-top: 0;
 }
 
 @media (max-width: 1200px) {
@@ -966,6 +970,14 @@ button {
     .hero-logo {
         width: 180px;
     }
+
+    .footer {
+        text-align: center;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
 }
 
 body.dark {
@@ -1024,6 +1036,7 @@ body.dark .profile {
 }
 
 body.dark .footer {
+
     color: #94a3b8;
 }
 
