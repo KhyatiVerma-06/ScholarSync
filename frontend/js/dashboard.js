@@ -2688,7 +2688,15 @@ const sidebar = document.getElementById("sidebar");
 
 hamburger.addEventListener("click", () => {
 
-    sidebar.classList.toggle("collapsed");
+    if (window.innerWidth <= 768) {
+
+        sidebar.classList.toggle("active");
+
+    } else {
+
+        sidebar.classList.toggle("collapsed");
+
+    }
 
 });
 const settingsPopup = document.getElementById("settingsPopup");
@@ -2745,6 +2753,19 @@ function closeStudents() {
     showDashboard();
 
 }
+document.addEventListener("click", function (e) {
+
+    if (
+        window.innerWidth <= 768 &&
+        !sidebar.contains(e.target) &&
+        !hamburger.contains(e.target)
+    ) {
+
+        sidebar.classList.remove("active");
+
+    }
+
+});
 // ===============================================
 // REPORTS
 // ===============================================
