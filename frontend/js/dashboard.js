@@ -7,7 +7,7 @@
 // API CONFIGURATION
 // ==============================
 
-const API = "http://localhost:5000/api";
+const API = "https://scholarsync-backend-c15n.onrender.com/api";
 
 // // ==============================
 // // AUTHENTICATION

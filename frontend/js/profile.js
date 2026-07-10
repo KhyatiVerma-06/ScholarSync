@@ -3,7 +3,7 @@
 // profile.js
 //=========================================
 
-const API = "http://localhost:5000/api/auth";
+const API = "https://scholarsync-backend-c15n.onrender.com/api/auth";
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -33,7 +33,7 @@ async function loadProfile() {
 
     try {
 
-        const token = localStorage.getItem("token");
+        const token = localStorage.getItem("scholarsync_token");
 
         const res = await fetch(`${API}/profile`, {
 
@@ -80,7 +80,7 @@ async function saveProfile() {
 
     try {
 
-        const token = localStorage.getItem("token");
+        const token = localStorage.getItem("scholarsync_token");
 
         const body = {
 
@@ -165,7 +165,7 @@ async function changePassword() {
 
     try {
 
-        const token = localStorage.getItem("token");
+        const token = localStorage.getItem("scholarsync_token");
 
         const res = await fetch(`${API}/change-password`, {
 

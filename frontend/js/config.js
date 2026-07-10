@@ -26,7 +26,7 @@ const CONFIG = Object.freeze({
 
     API: {
 
-        BASE_URL: "http://localhost:5000/api",
+        BASE_URL: "https://scholarsync-backend-c15n.onrender.com/api",
 
         TIMEOUT: 10000
 

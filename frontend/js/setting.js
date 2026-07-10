@@ -151,7 +151,7 @@ const btn=document.querySelector(".save");
 
 btn.addEventListener("click",async()=>{
 
-const token=localStorage.getItem("token");
+const token = localStorage.getItem("scholarsync_token");
 
 const inputs=document.querySelectorAll(".profile-info input");
 
@@ -171,7 +171,7 @@ address:document.querySelector("textarea").value
 
 const res=await fetch(
 
-"http://localhost:5000/api/auth/profile",
+"https://scholarsync-backend-c15n.onrender.com/api/auth/profile",
 
 {
 
@@ -265,7 +265,8 @@ function logout(){
 
         if(confirm("Do you really want to logout?")){
 
-            localStorage.removeItem("token");
+            localStorage.removeItem("scholarsync_token");
+            localStorage.removeItem("scholarsync_user");
 
             window.location.href="login.html";
 
@@ -324,11 +325,11 @@ if(language){
 
 async function loadProfile(){
 
-const token=localStorage.getItem("token");
+const token=localStorage.getItem("scholarsync_token")
 
 const res=await fetch(
 
-"http://localhost:5000/api/auth/profile",
+"https://scholarsync-backend-c15n.onrender.com/api/auth/profile",
 
 {
 
