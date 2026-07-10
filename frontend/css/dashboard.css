@@ -928,8 +928,31 @@ button {
     }
 
     .topbar {
-        flex-direction: column;
-        align-items: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: nowrap;
+    }
+
+    .search-box {
+
+        flex: 1;
+
+    }
+
+    .top-right {
+
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+    }
+
+    .profile {
+
+        display: none;
+
     }
 
     .profile {
